@@ -41,4 +41,20 @@ class VideoDownloader
     {
         return $this->driver->handle($url);
     }
+
+    /**
+     * All the media of a post (albums/carousels), in order.
+     *
+     * @return array<int, array{url: string, type: string}>
+     */
+    public function getAll(string $url): array
+    {
+        if (method_exists($this->driver, 'handleAll')) {
+            return $this->driver->handleAll($url);
+        }
+
+        $single = $this->driver->handle($url);
+
+        return $single ? [['url' => $single, 'type' => 'video']] : [];
+    }
 }
