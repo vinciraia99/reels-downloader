@@ -10,7 +10,7 @@
         "symfony/mime": "^6.3",
         "ext-dom": "*"
     },
-    "license": "MIT",
+    "license": "PolyForm-Noncommercial-1.0.0",
     "autoload": {
         "psr-4": {
             "Instagram\\": "./src"

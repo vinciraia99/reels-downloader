@@ -58,4 +58,6 @@ Network errors are reported as exceptions by the underlying Symfony HTTP client.
 
 ## License
 
-MIT
+This project is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use is not permitted.
+
+Portions derived from [gingteam/tiktok-downloader](https://github.com/gingteam/tiktok-downloader) remain under the MIT License. See [NOTICE](NOTICE).
