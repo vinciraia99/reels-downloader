@@ -51,6 +51,22 @@ final class Token
     }
 
     /**
+     * Why a response contains no download token.
+     */
+    public static function failureReason(string $string): string
+    {
+        $decoded = self::decode($string) ?? $string;
+        if (preg_match('/getElementById\("alert"\)\.innerHTML\s*=\s*"([^"]*)"/', $decoded, $matches)) {
+            return $matches[1];
+        }
+        if (strpos($decoded, 'download-items') !== false) {
+            return 'post found but the download link is empty';
+        }
+
+        return 'unexpected response: ' . substr(preg_replace('/\s+/', ' ', strip_tags($decoded)), 0, 150);
+    }
+
+    /**
      * Media type of a token ("video" or "image"), read from the filename inside the JWT payload.
      */
     public static function mediaType(string $token): string

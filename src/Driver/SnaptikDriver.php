@@ -14,6 +14,9 @@ class SnaptikDriver implements DriverInterface
 
     public const CDN_URL = 'https://d.rapidcdn.app/v2';
 
+    /** Why the last request failed (null if it succeeded). */
+    public ?string $lastError = null;
+
     /**
      * Download URL of a single media (the last one, for albums).
      */
@@ -26,6 +29,8 @@ class SnaptikDriver implements DriverInterface
 
         $token = Token::extract($content);
         if (!$token) {
+            $this->lastError = 'snapinsta: ' . Token::failureReason($content);
+
             return false;
         }
         // extractDownloadUrl() already returns a full URL
@@ -53,6 +58,10 @@ class SnaptikDriver implements DriverInterface
             $items[] = ['url' => $this->downloadUrl($token), 'type' => Token::mediaType($token)];
         }
 
+        if (!$items) {
+            $this->lastError = 'snapinsta: ' . Token::failureReason($content);
+        }
+
         return $items;
     }
 
@@ -63,6 +72,7 @@ class SnaptikDriver implements DriverInterface
 
     private function fetch(string $url): ?string
     {
+        $this->lastError = null;
         $browser = $this->getBrowser();
 
         $crawler = $browser
@@ -71,6 +81,8 @@ class SnaptikDriver implements DriverInterface
             ->first();
 
         if (!$crawler->count()) {
+            $this->lastError = 'snapinsta: form not found (HTTP ' . $browser->getResponse()->getStatusCode() . ')';
+
             return null;
         }
 
